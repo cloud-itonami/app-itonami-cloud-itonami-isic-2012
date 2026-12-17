@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
-import type { SafetyConcern } from './SafetyConcern.js';
+import type { Isic2012ConceptNode } from './Isic2012ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SynthesisLine {
+export namespace Isic2012CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hazardClassification'
-    | 'lastMaintenanceDate'
-    | 'lineName'
-    | 'nextScheduledMaintenance'
-    | 'operationalStatus'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly affectedLine: $SingleLinkAccessor<SafetyConcern>;
-    readonly sourceLine: $SingleLinkAccessor<ProductionBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2012ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace SynthesisLine {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace SynthesisLine {
     /**
      *   property status: active
      *
-     *   display name: 'HazardClassification'
+     *   display name: 'MappingRelation'
      */
-    readonly hazardClassification: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMaintenanceDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lineName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NextScheduledMaintenance'
+     *   display name: 'TargetConceptCode'
      */
-    readonly nextScheduledMaintenance: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace SynthesisLine {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SynthesisLine, SynthesisLine.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2012CrosswalkEdge, Isic2012CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SynthesisLine.Props = keyof SynthesisLine.Props,
-  > = $Osdk.Instance<SynthesisLine, OPTIONS, K>;
+    K extends keyof Isic2012CrosswalkEdge.Props = keyof Isic2012CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2012CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SynthesisLine.Props = keyof SynthesisLine.Props,
+    K extends keyof Isic2012CrosswalkEdge.Props = keyof Isic2012CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SynthesisLine extends $ObjectTypeDefinition {
+export interface Isic2012CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SynthesisLine';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2012CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SynthesisLine.ObjectSet;
-    props: SynthesisLine.Props;
-    linksType: SynthesisLine.Links;
-    strictProps: SynthesisLine.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SynthesisLine';
-    description: 'An ammonia-synthesis or granulation/prilling production line within the plant, with maintenance scheduling and operational status.';
-    displayName: 'Synthesis / Granulation Line';
+    objectSet: Isic2012CrosswalkEdge.ObjectSet;
+    props: Isic2012CrosswalkEdge.Props;
+    linksType: Isic2012CrosswalkEdge.Links;
+    strictProps: Isic2012CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2012CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2012 concepts to external registries.';
+    displayName: 'ISIC-2012 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface SynthesisLine extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectedLine: $ObjectMetadata.Link<SafetyConcern, false>;
-      sourceLine: $ObjectMetadata.Link<ProductionBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic2012ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface SynthesisLine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface SynthesisLine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HazardClassification'
+       *   display name: 'MappingRelation'
        */
-      hazardClassification: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMaintenanceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineName'
+       *   display name: 'RepositoryAnchorId'
        */
-      lineName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NextScheduledMaintenance'
+       *   display name: 'TargetConceptCode'
        */
-      nextScheduledMaintenance: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'TargetSchemeCode'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface SynthesisLine extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SynthesisLine';
+    rid: 'ri.Isic2012CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SynthesisLine = {
+export const Isic2012CrosswalkEdge = {
   type: 'object',
-  apiName: 'SynthesisLine',
+  apiName: 'Isic2012CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SynthesisLine',
+    rid: 'ri.Isic2012CrosswalkEdge',
   },
-} satisfies SynthesisLine & { internalDoNotUseMetadata: { rid: string } } as SynthesisLine;
+} satisfies Isic2012CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2012CrosswalkEdge;
