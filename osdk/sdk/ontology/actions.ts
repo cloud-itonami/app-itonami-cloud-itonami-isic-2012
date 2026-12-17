@@ -1,5 +1,3 @@
-export { appendAuditLedgerEntry } from './actions/appendAuditLedgerEntry.js';
-export { certifyProductionBatch } from './actions/certifyProductionBatch.js';
-export { dispatchShipmentOrder } from './actions/dispatchShipmentOrder.js';
-export { resolveSafetyConcern } from './actions/resolveSafetyConcern.js';
-export { scheduleLineMaintenance } from './actions/scheduleLineMaintenance.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
